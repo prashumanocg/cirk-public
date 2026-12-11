@@ -27,7 +27,7 @@ Screenshots come from the V6.6.1 code running on the local test harness with syn
 - **Compile and run C17 in the browser.** Clang and LLD 20.1.2, compiled to WebAssembly, build the student's program in a Web Worker, and it runs on a WASI runtime with execution limits. Exercise tests check output and exit status. No student code runs on the server.
 - **Progress that follows the student.** Progress, drafts, notes and bookmarks are saved to the student's account and merged across devices. A real conflict produces a recovery copy instead of silent loss, and edits made offline are kept until the connection returns.
 - **Account controls.** Export, delete study data, delete the account, and a sign-out option that leaves nothing behind on a shared computer.
-- **Operator dashboard.** Suspend or restore accounts, revoke sessions, answer issue reports, post announcements, and see aggregate learning statistics. Every aggregate needs at least five distinct students, so the dashboard does not show what one student did.
+- **Operator dashboard.** Suspend or restore accounts, revoke sessions, answer issue reports, post announcements, and see learning statistics. The account list shows each student's address, dates of activity and completion counts (lessons mastered, activities and projects completed). Per-lesson, per-question, per-activity and compile-error statistics are computed in the database and appear only for groups of at least five distinct students; when exactly one group is below five, one more group is withheld so the hidden one cannot be worked out by subtraction. Students' notes and code drafts are never shown to the operator.
 
 ## How it works
 
@@ -81,14 +81,14 @@ Results for V6.6.1 (commit `50e61b6`), from [docs/TEST-REPORT.md](docs/TEST-REPO
 | Compile-error hints (`node tests/debug-negative.mjs`) | 78 / 78 |
 | Compiler file checksums | 24 / 24 (in this snapshot the withheld file is reported missing) |
 
-On the hosted app, two real VIT accounts were used to check sign-in, refusal of a personal Gmail account, isolation between students, sync across devices, suspension and restore, account deletion, issue reports, and backup and restore. CI runs the tests on every push.
+On the hosted app, two real VIT accounts were used to check sign-in, refusal of a personal Gmail account, isolation between students, sync across devices, suspension and restore, account deletion, issue reports, and backup and restore. Automated CI (GitHub Actions) runs in the private development repository; it is switched off in this public snapshot, which cannot run the browser and compiler suites without the withheld file.
 
 ## Known limitations
 
 - Google's sign-in page names a `supabase.co` address instead of "Cirk", because sign-in goes through Supabase's domain. Cirk's sign-in page explains this. A custom auth domain would fix it but is a paid add-on.
 - Runs on free plans (Vercel Hobby, Supabase Free). Heavy use could reach their monthly limits; the operator can then switch to an allowlist or maintenance mode.
 - The compiler download is about 29 MB on first use per device, then cached.
-- Aggregate statistics hide groups smaller than five students. That reduces what totals reveal; it is not a guarantee of anonymity.
+- The five-student threshold applies to the learning statistics, not to the account list, which the operator needs to manage accounts. The threshold and the extra suppression reduce what totals reveal; they are not a guarantee of anonymity.
 - Progress is saved by the student's browser, so it is a study record, not an exam result.
 
 ## Credits and licence
