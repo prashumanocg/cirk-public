@@ -1,0 +1,62 @@
+Cirk - third-party notices
+==========================
+
+Cirk compiles and runs C programs in your browser with the components below.
+Full licence texts are in /licenses/.
+
+Compiler integration
+  Adapted from LarC, co-founded by Cirk's developer, and used in Cirk with the
+  LarC co-founders' permission. compiler/index.js was modified; engine.mjs,
+  worker.mjs and the Cirk controller are new code.
+
+LLVM Clang and LLD 20.1.2 (compiler/clang.wasm, compiler/lld.wasm)
+  Commit 58df0ef89dd64126512e4ee27b4ac3fd8ddf6247, target wasm32-unknown-wasi.
+  Apache License v2.0 with LLVM Exceptions. /licenses/LLVM-LICENSE.txt
+
+LLVM runtime libraries 19.1.5 in compiler/sysroot.tar
+  (libc++, libc++abi, compiler-rt builtins; built by wasi-sdk)
+  Apache License v2.0 with LLVM Exceptions. /licenses/LLVM-LICENSE.txt
+
+wasi-libc in compiler/sysroot.tar (headers and libc archives, wasi-sdk build
+with clang 19.1.5)
+  Used under the MIT option of its multi-licence.
+  /licenses/wasi-libc-LICENSE.txt, /licenses/wasi-libc-LICENSE-MIT.txt
+  Includes third-party parts under their own licences:
+    musl            MIT           /licenses/musl-COPYRIGHT.txt
+    cloudlibc       BSD-2-Clause  /licenses/cloudlibc-LICENSE.txt
+    musl-fts        BSD-3-Clause  /licenses/musl-fts-COPYING.txt
+    dlmalloc        CC0 (public domain dedication; no notice required)
+
+Emscripten-generated loaders (compiler/clang.js, compiler/lld.js)
+  MIT or University of Illinois/NCSA. /licenses/Emscripten-LICENSE.txt
+
+WASI browser runtime (wasi/*.js)
+  browser_wasi_shim 0.4.2 by bjorn3, https://github.com/bjorn3/browser_wasi_shim
+  MIT or Apache-2.0: /wasi/LICENSE-MIT, /wasi/LICENSE-APACHE
+  Supplied compiler licence file: /compiler/LICENSE (MIT)
+
+The compiler, linker and sysroot binaries are unmodified.
+
+
+Original notice (C Studio V5), kept verbatim
+--------------------------------------------
+
+C Studio V5 — third-party attribution and personal-use boundary
+
+Compiler infrastructure supplied in the user's LarC-HTML.zip (LarC developed
+by the user's friend). Only compiler/runtime components were reused; no LarC
+curriculum, graphics, branding, or navigation was copied. The archive's
+compiler/LICENSE, wasi/LICENSE-MIT and wasi/LICENSE-APACHE are retained
+verbatim. The exact Clang driver version reports LLVM 20.1.2, commit
+58df0ef89dd64126512e4ee27b4ac3fd8ddf6247, target wasm32-unknown-wasi.
+The associated Clang, LLD and sysroot binary assets are unmodified.
+The compiler/index.js adapter was modified; engine.mjs, worker.mjs and the
+C Studio controller are new code based on the inspected architecture.
+The supplied sysroot contains WASI C headers and library archives. The
+underlying libc release and complete component-specific upstream notices were
+not established from the archive. No extra copyright claim is made.
+This package is provided for the requesting user's personal learning only.
+Before redistribution, obtain authorization for LarC-specific integration
+and verify all upstream LLVM/LLD, Emscripten, WASI libc and other sysroot
+license/notice obligations. The supplied notices alone are not evidence of
+complete redistribution clearance.

@@ -1,0 +1,39 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so the release check can scan every commit for secrets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-release.mjs
+      # Unit, mocked-route, merge/recovery, question-bank and PGlite migration/RLS tests.
+      - run: npm test
+      - run: node --check --input-type=commonjs < src/learning.js
+      - run: cd public && sha256sum -c COMPILER-SHA256.txt
+      - run: python3 tests/native_suite.py
+      - run: node tests/wasm-suite.mjs --all
+      - run: node tests/debug-negative.mjs
+  browser:
+    # Real browser against the real handler, PGlite and the bundled compiler (tests/e2e).
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

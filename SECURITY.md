@@ -1,0 +1,3 @@
+# Security reporting
+
+This is a staging candidate, not an audited production service. Report vulnerabilities privately to the repository operator using GitHub private vulnerability reporting if enabled, or the operator contact configured on `/privacy`. Do not put tokens, real student records, private code or notes in public issues. Do not test unrelated or institutional infrastructure. Reproduce on a consenting staging account. The operator must enable private reporting, branch protection and CI in GitHub; these have not been configured by the supplied code. See `docs/SECURITY-REVIEW.md` for the trust model and release blockers.

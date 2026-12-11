@@ -1,0 +1,2 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const read=name=>readFileSync(new URL('../src/'+name,import.meta.url),'utf8');let h=read('shell.html');for(const [k,f] of Object.entries({CURRICULUM:'curriculum.json',PROJECTS:'projects.json',CSS:'learning.css',JS:'learning.js'})){h=h.replace('@@'+k+'@@',()=>read(f));}h=h.replace('/*@@HOST_SYNC@@*/',()=>read('host-sync.js'));writeFileSync(new URL('../src/learning.html',import.meta.url),h);console.log('Built private application template; no HTML copied into public/.');

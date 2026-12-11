@@ -1,0 +1,22 @@
+import { randomBytes, createHash, createHmac, timingSafeEqual, scrypt as scryptCallback } from 'node:crypto';
+import { promisify } from 'node:util';
+const scrypt=promisify(scryptCallback);
+export const uuid=s=>typeof s==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s);
+export const domain=s=>typeof s==='string'&&s.length<=254&&/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@vitstudent\.ac\.in$/i.test(s)&&s.split('@')[0].length<=64&&!s.startsWith('.')&&!s.split('@')[0].endsWith('.')&&!s.includes('..');
+export const googleUser=u=>!!(u&&uuid(u.id)&&domain(u.email)&&u.email_confirmed_at&&u.app_metadata?.provider==='google'&&u.identities?.some(i=>i.provider==='google'&&(i.identity_data?.email_verified===true||i.identity_data?.email_verified==='true')&&typeof i.identity_data.email==='string'&&i.identity_data.email.toLowerCase()===u.email.toLowerCase()));
+export function claims(token){try{return JSON.parse(Buffer.from(token.split('.')[1],'base64url').toString())}catch{return {}}}
+export function oauthClaims(c,u){return c.sub===u.id&&uuid(c.session_id)&&Array.isArray(c.amr)&&c.amr.some(a=>a.method==='oauth')&&Number.isFinite(c.exp)&&c.exp>Date.now()/1000;}
+export const pkce=()=>{const verifier=randomBytes(48).toString('base64url');return {verifier,challenge:createHash('sha256').update(verifier).digest('base64url')}};
+const eq=(a,b)=>a.length===b.length&&timingSafeEqual(a,b);
+export async function hashPassword(password){const salt=randomBytes(16);const key=await scrypt(password,salt,64,{N:32768,r:8,p:1,maxmem:64*1024*1024});return `scrypt$32768$8$1$${salt.toString('hex')}$${key.toString('hex')}`;}
+export async function verifyPassword(password,hash){if(typeof password!=='string'||password.length>256||typeof hash!=='string'||!/^scrypt\$32768\$8\$1\$[a-f0-9]{32}\$[a-f0-9]{128}$/.test(hash))return false;const [, , , ,salt,key]=hash.split('$');const computed=await scrypt(password,Buffer.from(salt,'hex'),64,{N:32768,r:8,p:1,maxmem:64*1024*1024});return eq(computed,Buffer.from(key,'hex'));}
+export function adminToken(user,session,secret,now=Date.now()){if(!secret||secret.length<32)throw Error('Missing admin signing secret');const body=Buffer.from(JSON.stringify({user,session,exp:now+15*60*1000})).toString('base64url');return body+'.'+createHmac('sha256',secret).update(body).digest('base64url');}
+export function checkAdminToken(token,user,session,secret,now=Date.now()){try{if(!secret||secret.length<32)return false;const [body,sig,extra]=token.split('.');if(extra||!sig||!eq(Buffer.from(sig),Buffer.from(createHmac('sha256',secret).update(body).digest('base64url'))))return false;const x=JSON.parse(Buffer.from(body,'base64url'));return x.user===user&&x.session===session&&Number.isFinite(x.exp)&&x.exp>now;}catch{return false}}
+export const adminIdentity=(u,env)=>uuid(env.ADMIN_USER_ID)&&u?.id===env.ADMIN_USER_ID&&(!env.ADMIN_EMAIL||u.email.toLowerCase()===env.ADMIN_EMAIL.toLowerCase());
+export function sameOrigin(req,origin){return req.headers.origin===origin&&(!req.headers['sec-fetch-site']||req.headers['sec-fetch-site']==='same-origin');}
+export function safeTree(root){let count=0;const visit=(v,depth)=>{if(++count>180000||depth>24)return false;if(v===null||typeof v==='boolean')return true;if(typeof v==='number')return Number.isFinite(v);if(typeof v==='string')return v.length<=200000;if(typeof v!=='object')return false;if(Array.isArray(v))return v.length<=10000&&v.every(x=>visit(x,depth+1));return Object.keys(v).length<=10000&&Object.entries(v).every(([k,x])=>k.length<=200&&!['__proto__','constructor','prototype'].includes(k)&&visit(x,depth+1));};return visit(root,0);}
+// Second check of the k>=5 promise on /privacy, after the database: drop any aggregate row with fewer than five contributing students (missing counts fail closed).
+export const MIN_GROUP=5;
+export function suppressAggregates({learning,questions,activities,diagnostics}){const big=v=>Number.isSafeInteger(v)&&v>=MIN_GROUP,rows=a=>Array.isArray(a)?a:[];return {learning:rows(learning).filter(x=>big(x?.students)),questions:rows(questions).filter(x=>big(x?.n)),activities:rows(activities).filter(x=>big(x?.learners)),diagnostics:Object.fromEntries(Object.entries(diagnostics&&typeof diagnostics==='object'?diagnostics:{}).filter(([,v])=>big(v?.students)&&Number.isSafeInteger(v.total)).map(([k,v])=>[k,v.total]))};}
+// Nested progress schema lives in progress-schema.mjs (V6.5).
+export {validateProgress} from './progress-schema.mjs';

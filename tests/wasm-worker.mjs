@@ -1,0 +1,4 @@
+// Test-only bridge. Browser worker is unchanged; Node reads bundled assets from disk.
+import {parentPort} from 'node:worker_threads';import {readFile} from 'node:fs/promises';import {fileURLToPath} from 'node:url';
+const original=globalThis.fetch;globalThis.fetch=async(input,init)=>{const u=new URL(input instanceof Request?input.url:input);if(u.protocol==='file:'){try{return new Response(await readFile(fileURLToPath(u)),{status:200});}catch{return new Response('',{status:404});}}return original(input,init);};
+const {execute}=await import('../public/engine.mjs');parentPort.on('message',async({id,request})=>{try{const result=await execute(request,p=>parentPort.postMessage({id,...p}));parentPort.postMessage({id,result});}catch(e){parentPort.postMessage({id,result:{kind:'unavailable',error:String(e?.message||e)}});}});

@@ -1,0 +1,53 @@
+Cirk
+Copyright (c) 2026 the Cirk project owner (GitHub: prashumanocg).
+All rights reserved.
+
+Scope
+
+This notice covers only the original Cirk material in this repository that
+the owner wrote or commissioned and holds the rights to: the application code
+(server/, api/, src/, scripts/, tests/, supabase/, and in public/ the files
+engine.mjs, worker.mjs, sw.js, manifest.webmanifest and the icon PNGs),
+the curriculum text, questions, examples and projects (src/curriculum.json,
+src/projects.json, src/ids.json), the documentation in docs/, and the Cirk
+name, wordmark and icons.
+
+No licence is granted. You may not copy, modify, distribute or publish this
+material without the owner's written permission. Making the repository public
+on GitHub lets GitHub users view it and fork it on GitHub, as GitHub's Terms
+of Service provide; it grants no other rights.
+
+Excluded material
+
+The following are not covered by this notice. Each keeps its own licence,
+notice and attribution, which this file does not change:
+
+- LarC compiler integration: public/compiler/index.js (modified). Not
+  included in this public repository (see below). Used,
+  modified and redistributed in Cirk with verbal permission from LarC (the
+  Cirk owner is a LarC co-founder). No written authorisation is recorded, and
+  this notice does not relicense LarC's code. See docs/LICENSING.md.
+- Clang and LLD (LLVM 20.1.2): public/compiler/clang.wasm, lld.wasm.
+  Apache-2.0 with LLVM Exceptions.
+- Emscripten-generated loaders: public/compiler/clang.js, lld.js.
+  MIT or University of Illinois/NCSA.
+- WASI sysroot (wasi-libc, musl, cloudlibc, musl-fts, dlmalloc, LLVM runtimes):
+  public/compiler/sysroot.tar. Licences as listed in the notice below.
+- WASI browser runtime (browser_wasi_shim 0.4.2 by bjorn3): public/wasi/.
+  MIT or Apache-2.0.
+- Licence files supplied with or fetched for these components:
+  public/compiler/LICENSE, public/wasi/LICENSE-MIT, public/wasi/LICENSE-APACHE,
+  public/licenses/.
+- Third-party npm packages installed through package.json and
+  package-lock.json, under their own licences.
+- C facts, techniques and problem ideas taught in the curriculum, which no one
+  owns, and the source books it credits (Jens Gustedt, Modern C; Kruse et al.,
+  Data Structures and Program Design in C), which are not included here.
+
+This public repository omits public/compiler/index.js. The LarC permission is
+verbal and covers use and redistribution in Cirk; it has not been confirmed
+for a public repository that GitHub users may view and fork. The file is served
+only as part of the live application.
+
+Full third-party notices: public/THIRD-PARTY-NOTICES.txt (served at
+/THIRD-PARTY-NOTICES.txt). Licensing record: docs/LICENSING.md.

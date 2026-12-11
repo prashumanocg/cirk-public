@@ -1,0 +1,104 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{src,server}/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/index?route=/"
+    },
+    {
+      "source": "/app",
+      "destination": "/api/index?route=/app"
+    },
+    {
+      "source": "/about",
+      "destination": "/api/index?route=/about"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/api/index?route=/privacy"
+    },
+    {
+      "source": "/terms",
+      "destination": "/api/index?route=/terms"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api/index?route=/admin"
+    },
+    {
+      "source": "/auth/:action",
+      "destination": "/api/index?route=/auth/:action"
+    },
+    {
+      "source": "/api/student/:action",
+      "destination": "/api/index?route=/api/student/:action"
+    },
+    {
+      "source": "/api/admin/:action",
+      "destination": "/api/index?route=/api/admin/:action"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/compiler/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/compiler/:file.wasm",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/wasm"
+        }
+      ]
+    },
+    {
+      "source": "/:file.mjs",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/javascript; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
+  ]
+}
